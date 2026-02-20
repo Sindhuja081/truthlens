@@ -1,0 +1,26 @@
+services:
+  backend:
+    build: ./backend
+    container_name: truthlens_backend_sindhuja
+    env_file:
+      - ./backend/.env
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+    restart: always
+
+  redis:
+    image: redis:7
+    container_name: truthlens_redis_sindhuja
+    ports:
+      - "6379:6379"
+    restart: always
+
+  frontend:
+    build: ./frontend
+    container_name: truthlens_frontend_sindhuja
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
